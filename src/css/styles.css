@@ -1,0 +1,107 @@
+/* Base Typography & Smooth Transitions */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(5, 150, 105, 0.65);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.55);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.7);
+}
+
+/* Micro-Interactions & Staggered Entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-enter {
+  animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.stagger-1 { animation-delay: 0.04s; }
+.stagger-2 { animation-delay: 0.09s; }
+.stagger-3 { animation-delay: 0.14s; }
+.stagger-4 { animation-delay: 0.19s; }
+
+/* Promo Card Diagonal Wedge Background */
+.promo-emerald-card {
+  background: linear-gradient(135deg, #10B981 0%, #059669 52%, #047857 100%);
+  position: relative;
+  overflow: hidden;
+}
+.promo-emerald-card::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  right: -22%;
+  width: 72%;
+  height: 145%;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 100%);
+  transform: rotate(22deg);
+  border-radius: 24px;
+  pointer-events: none;
+}
+.promo-emerald-card::after {
+  content: '';
+  position: absolute;
+  bottom: -35%;
+  right: 8%;
+  width: 58%;
+  height: 90%;
+  background: linear-gradient(180deg, rgba(6, 78, 59, 0.35) 0%, rgba(4, 120, 87, 0.05) 100%);
+  transform: rotate(-18deg);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+/* Heatmap Cell Transitions */
+.heatmap-cell {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.heatmap-cell:hover {
+  transform: scale(1.22);
+  z-index: 10;
+  box-shadow: 0 0 0 2px #0F172A;
+}
+.dark .heatmap-cell:hover {
+  box-shadow: 0 0 0 2px #F8FAFC;
+}
+.heatmap-cell.dimmed {
+  opacity: 0.22;
+}
+
+/* Sidebar Tooltip */
+.nav-tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-6px);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-item-wrap:hover .nav-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
