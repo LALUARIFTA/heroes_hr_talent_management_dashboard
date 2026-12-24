@@ -922,7 +922,7 @@ function renderDashboardTable() {
       <thead>
         <tr class="text-[11px] font-semibold text-slate-400 border-b border-slate-100 dark:border-slate-800">
           <th class="py-2.5 pl-1 pr-2 w-8">
-            <input type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllEmployees(this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+            <input aria-label="Select all team members on this page" type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllEmployees(this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
           </th>
           <th class="py-2.5 px-2 cursor-pointer hover:text-slate-700 dark:hover:text-slate-200" onclick="toggleTeamSort('name')">Name <span class="opacity-60">${sortIcon('name')}</span></th>
           <th class="py-2.5 px-2 cursor-pointer hover:text-slate-700 dark:hover:text-slate-200" onclick="toggleTeamSort('role')">Role <span class="opacity-60">${sortIcon('role')}</span></th>
@@ -936,7 +936,7 @@ function renderDashboardTable() {
         ${pageItems.map(emp => `
           <tr class="group hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors">
             <td class="py-3 pl-1 pr-2">
-              <input type="checkbox" ${ui.teamSelected.has(emp.id) ? 'checked' : ''} onchange="toggleSelectEmployee('${emp.id}', this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+              <input aria-label="Select ${escapeHtml(emp.name)}" type="checkbox" ${ui.teamSelected.has(emp.id) ? 'checked' : ''} onchange="toggleSelectEmployee('${emp.id}', this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
             </td>
             <td class="py-3 px-2">
               <div class="flex items-center gap-3 cursor-pointer" onclick="openEmployeeDrawer('${emp.id}')">
@@ -952,7 +952,7 @@ function renderDashboardTable() {
             <td class="py-3 px-2">${getProductivityBadge(emp.productivity, emp.id)}</td>
             <td class="py-3 px-2 font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">${escapeHtml(emp.status)}</td>
             <td class="py-3 pl-2 pr-1 text-right relative row-action-wrap">
-              <button onclick="toggleRowMenu('menu-${emp.id}')" class="w-8 h-8 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors ml-auto">
+              <button aria-label="Actions for ${escapeHtml(emp.name)}" onclick="toggleRowMenu('menu-${emp.id}')" class="w-8 h-8 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors ml-auto">
                 <i data-lucide="more-vertical" class="w-4 h-4"></i>
               </button>
               <div id="menu-${emp.id}" class="row-action-menu hidden absolute right-8 top-9 w-36 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 p-1.5 z-40 text-left">
@@ -1554,7 +1554,7 @@ function openEmployeeDrawer(id) {
     <div>
       <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
         <h3 class="text-base font-bold text-[#0F172A] dark:text-white">Member Profile</h3>
-        <button onclick="closeDrawer()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close member details" onclick="closeDrawer()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div class="flex items-center gap-4 my-6">
         <img src="${escapeHtml(emp.avatar)}" onerror="this.onerror=null;this.src=getAvatarFallback('${getInitials(emp.name)}')" class="w-16 h-16 rounded-2xl object-cover ring-4 ring-emerald-50 dark:ring-emerald-950" />
@@ -1588,7 +1588,7 @@ function openEmployeeModal(editId = null) {
     <div class="p-6">
       <div class="flex items-center justify-between mb-5">
         <h3 class="text-lg font-bold text-[#0F172A] dark:text-white">${emp ? 'Edit Member' : 'Add New Member'}</h3>
-        <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close dialog" onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form onsubmit="submitEmployeeForm(event, '${editId || ''}')" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -1706,7 +1706,7 @@ function openJobModal(editId = null) {
     <div class="p-6">
       <div class="flex items-center justify-between mb-5">
         <h3 class="text-lg font-bold text-[#0F172A] dark:text-white">${job ? 'Edit Job Post' : 'Create New Job Post'}</h3>
-        <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close dialog" onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form onsubmit="submitJobForm(event, '${editId || ''}')" class="space-y-4">
         <div>
@@ -1776,7 +1776,7 @@ function openTopUpModal() {
     <div class="p-6">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-[#0F172A] dark:text-white">Top-Up Hero Credits</h3>
-        <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Close dialog" onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <p class="text-xs text-slate-500 mb-4">Current balance: <strong class="text-emerald-600">${state.credits} hero credits</strong></p>
       <div class="grid grid-cols-3 gap-3 mb-5">
