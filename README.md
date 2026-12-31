@@ -1,6 +1,6 @@
 # Heroes — HR & Talent Management Dashboard
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 A responsive HR & talent management dashboard template. Track team productivity, contributors, employee turnover, jobs, and workspace credits — all in one polished, mobile-friendly interface.
 
